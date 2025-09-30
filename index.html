@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linktree</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Savate:ital,wght@0,200..900;1,200..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="profil">
+        <img src="profil.gif" alt="Profile Picture" width="100" height="100" />
+        <h1>John Doe</h1>
+        <p id="typing"></p>
+      </div>
+      <div class="links">
+        <ul>
+          <li class="link kanan">
+            <a href="#"><i class="fa-brands fa-youtube"></i> Youtube</a>
+          </li>
+          <li class="link kiri">
+            <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          </li>
+          <li class="link kanan2">
+            <a href="#"><i class="fa-brands fa-tiktok"></i> Tiktok</a>
+          </li>
+          <li class="link kiri2">
+            <a href="#"><i class="fa-brands fa-youtube"></i> Youtube</a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer">
+        <p>&copy; 2025 Rasidi. All rights reserved.</p>
+      </div>
+    </div>
+    <script>
+      const text = "Programmer | Tech Enthusiast";
+      const typingElement = document.getElementById("typing");
+      let i = 0;
+      let isDeleting = false;
+
+      function typeWriter() {
+        let delay = isDeleting ? 40 : 70;
+
+        if (!isDeleting && i <= text.length) {
+          typingElement.innerHTML = text.substring(0, i);
+          i++;
+        } else if (isDeleting && i >= 0) {
+          typingElement.innerHTML = text.substring(0, i);
+          i--;
+        }
+
+        if (i > text.length) {
+          isDeleting = true;
+          delay = 1000; // jeda sebelum hapus
+        } else if (isDeleting && i < 0) {
+          isDeleting = false;
+          delay = 500; // jeda sebelum mulai lagi
+        }
+
+        setTimeout(typeWriter, delay);
+      }
+      typeWriter();
+    </script>
+  </body>
+</html>
